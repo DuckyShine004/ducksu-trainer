@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file alias="search.png">images/icons/search.png</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file alias="comfortaa.ttf">fonts/comfortaa.ttf</file>
+    </qresource>
+</RCC>

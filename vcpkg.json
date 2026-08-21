@@ -1,0 +1,12 @@
+{
+  "dependencies": [
+    "qtbase",
+    {
+      "name": "qtwayland",
+      "platform": "linux"
+    },
+    "qtdeclarative",
+    "fmt",
+    "sqlite-orm"
+  ]
+}

@@ -16,14 +16,28 @@ std::string StringUtility::to_upper(std::string &string) {
 
 // Inclusive range
 std::string StringUtility::slice(const std::string &string, int start, int end) {
+    if (start > end || end >= string.length()) {
+        return "";
+    }
+
     int length = end - start + 1;
 
     return string.substr(start, length);
 }
 
 std::string StringUtility::trim(std::string string) {
-    while (!string.empty() && (string.back() == '\r' || isspace(string.back()))) {
-        string.pop_back();
+    const std::size_t end = string.find_last_not_of(" \t\n\r\f\v");
+
+    if (end == std::string::npos) {
+        return "";
+    }
+
+    string.erase(end + 1);
+
+    const std::size_t start = string.find_first_not_of(" \t\n\r\f\v");
+
+    if (start != 0) {
+        string.erase(0, start);
     }
 
     return string;
@@ -45,7 +59,7 @@ std::string StringUtility::join(const std::vector<std::string> &split, const std
     return result;
 }
 
-std::vector<std::string> StringUtility::split_string(const std::string &string, const char &delimiter) {
+std::vector<std::string> StringUtility::split(const std::string &string, const char &delimiter) {
     std::vector<std::string> tokens;
     std::stringstream buffer(string);
     std::string token;

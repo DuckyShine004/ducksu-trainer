@@ -1,10 +1,11 @@
+#include "database/database.hpp"
 #include "windows/main_window.hpp"
 
 #include <QApplication>
 #include <QFontDatabase>
 
 int main(int argc, char *argv[]) {
-    QApplication app(argc, argv);
+    QApplication application(argc, argv);
 
     const int font_id = QFontDatabase::addApplicationFont(":/fonts/comfortaa.ttf");
 
@@ -16,12 +17,15 @@ int main(int argc, char *argv[]) {
         if (!families.isEmpty()) {
             QFont font(families.constFirst());
             font.setPointSize(10);
-            QApplication::setFont(font);
+
+            application.setFont(font);
         }
     }
 
-    windows::MainWindow window;
+    database::Database database;
+
+    windows::MainWindow window(database);
     window.show();
 
-    return app.exec();
+    return application.exec();
 }

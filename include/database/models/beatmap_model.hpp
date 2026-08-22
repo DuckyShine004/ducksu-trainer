@@ -12,12 +12,15 @@ struct BeatmapModel {
     std::string artist;
     std::string artist_unicode;
     std::string creator;
+    std::string version;
     std::string source;
     std::string tags;
     std::string date_added;
 
-    std::string audio_title;
-    std::string version;
+    float minimum_bpm = 0.0f;
+    float maximum_bpm = 0.0f;
+    float average_bpm = 0.0f;
+    int length = 0;
 
     int key_count;
     float health_drain_rate;

@@ -7,7 +7,7 @@ Database::Database() : m_storage(initialise_database()), m_beatmap_repository(m_
     m_storage.sync_schema(true);
 }
 
-repositories::BeatmapRepository &Database::beatmap_repository() {
+database::repositories::BeatmapRepository &Database::beatmap_repository() {
     return m_beatmap_repository;
 }
 

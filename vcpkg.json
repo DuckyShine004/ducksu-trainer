@@ -7,6 +7,8 @@
     },
     "qtdeclarative",
     "fmt",
-    "sqlite-orm"
+    "sqlite-orm",
+    "boost-filesystem",
+    "boost-chrono"
   ]
 }

@@ -27,6 +27,9 @@ class FileUtility {
 
     static void move(const std::filesystem::path &source, const std::filesystem::path &destination);
     static void clear(const std::filesystem::path &path);
+
+    // returns the date created UTC time
+    static std::string date_created(const std::filesystem::path &path);
 };
 
 } // namespace core::utility

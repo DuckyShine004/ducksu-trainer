@@ -35,6 +35,7 @@ find_package(Qt6 CONFIG REQUIRED COMPONENTS Widgets Core)
 find_package(fmt CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 find_package(SqliteOrm CONFIG REQUIRED)
+find_package(Boost REQUIRED COMPONENTS filesystem chrono)
 
 qt_add_executable(
   ${PROJECT_NAME}
@@ -57,7 +58,9 @@ target_link_libraries(
   PRIVATE Qt6::Widgets
           fmt::fmt
           nlohmann_json::nlohmann_json
-          sqlite_orm::sqlite_orm)
+          sqlite_orm::sqlite_orm
+          Boost::filesystem
+          Boost::chrono)
 
 if(APPLE)
   target_link_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Release>:-Wl,-dead_strip>)

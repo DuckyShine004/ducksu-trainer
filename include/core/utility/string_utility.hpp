@@ -11,8 +11,7 @@ class StringUtility {
     static std::string slice(const std::string &string, int start, int end);
     static std::string trim(std::string string);
     static std::string join(const std::vector<std::string> &split, const std::string &delimeter = "");
-
-    static std::vector<std::string> split_string(const std::string &string, const char &delimiter);
+    static std::vector<std::string> split(const std::string &string, const char &delimiter);
 };
 
 } // namespace core::utility

@@ -2,6 +2,9 @@
 
 #include "core/exceptions/runtime_exception.hpp"
 
+#include <boost/date_time/posix_time/posix_time.hpp>
+#include <boost/filesystem.hpp>
+#include <ctime>
 #include <fstream>
 #include <sstream>
 
@@ -108,6 +111,16 @@ void FileUtility::clear(const std::filesystem::path &path) {
     for (const auto &entry : std::filesystem::directory_iterator(path)) {
         std::filesystem::remove_all(entry);
     }
+}
+
+std::string FileUtility::date_created(const std::filesystem::path &path) {
+    const boost::filesystem::path boost_path(path);
+
+    std::time_t time = boost::filesystem::creation_time(boost_path);
+
+    boost::posix_time::ptime utc_time = boost::posix_time::from_time_t(time);
+
+    return boost::posix_time::to_iso_extended_string(utc_time) + "Z";
 }
 
 } // namespace core::utility

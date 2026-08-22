@@ -1,5 +1,8 @@
 #pragma once
 
+#include "database/database.hpp"
+
+#include <filesystem>
 #include <memory>
 #include <QMainWindow>
 
@@ -13,17 +16,21 @@ class MainWindow : public QMainWindow {
     Q_OBJECT
 
   public:
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(database::Database &database, QWidget *parent = nullptr);
     ~MainWindow() override;
 
   private:
     std::unique_ptr<Ui::MainWindow> m_ui;
+
+    database::Database &m_database;
 
     QString m_beatmap_location;
 
     void load_settings();
     void select_beatmap_location();
 
+    void load_database();
+    void load_beatmaps(const std::filesystem::path &beatmap_directory);
     void update_beatmap_page();
 };
 

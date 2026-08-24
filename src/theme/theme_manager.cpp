@@ -1,5 +1,6 @@
 #include "theme/theme_manager.hpp"
 
+#include <algorithm>
 #include <array>
 #include <QApplication>
 #include <QColor>
@@ -19,10 +20,15 @@ namespace theme {
 
 namespace {
 
-const QString default_theme_id = QStringLiteral("catppuccin-mocha");
+const QString default_theme_id = QStringLiteral("default");
 
-const std::array<QString, 15> required_colour_names = {
+const std::array<QString, 20> required_colour_names = {
     QStringLiteral("window"),
+    QStringLiteral("tabWidgetPane"),
+    QStringLiteral("tabBarBackground"),
+    QStringLiteral("tabBarText"),
+    QStringLiteral("tabBarHoveredBackground"),
+    QStringLiteral("tabBarSelectedBackground"),
     QStringLiteral("text"),
     QStringLiteral("secondaryText"),
     QStringLiteral("disabledText"),
@@ -53,9 +59,11 @@ QWidget#centralWidget {
 }
 
 QTabWidget::pane {
-    background-color: {{window}};
-    border: 1px solid {{card}};
-    border-radius: 10px;
+    background-color: {{tabWidgetPane}};
+    border-top-left-radius: 0px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
     top: -1px;
 }
 
@@ -63,9 +71,8 @@ QTabBar::tab {
     min-width: 92px;
     padding: 10px 18px;
     margin-right: 4px;
-    color: {{secondaryText}};
-    background-color: {{input}};
-    border: 1px solid {{card}};
+    color: {{tabBarText}};
+    background-color: {{tabBarBackground}};
     border-bottom: none;
     border-top-left-radius: 8px;
     border-top-right-radius: 8px;
@@ -73,52 +80,76 @@ QTabBar::tab {
 
 QTabBar::tab:hover {
     color: {{text}};
-    background-color: {{card}};
+    background-color: {{tabBarHoveredBackground}};
 }
 
 QTabBar::tab:selected {
-    color: {{accent}};
-    background-color: {{card}};
-    border-color: {{border}};
+    color: {{text}};
+    background-color: {{tabBarSelectedBackground}};
     border-bottom: 2px solid {{accent}};
 }
 
 QLabel#sortLabel,
+QLabel#orderLabel,
 QLabel#locationRequiredDescription,
+QLabel#appearanceSettingsDescription,
 QLabel#beatmapSettingsDescription {
-    color: {{secondaryText}};
+    color: {{text}};
 }
 
 QLineEdit,
 QComboBox {
     color: {{text}};
-    background-color: {{input}};
-    border: 1px solid {{border}};
     border-radius: 8px;
     padding: 0 12px;
 }
 
-QLineEdit:hover,
-QComboBox:hover {
+QLineEdit {
+    background-color: {{input}};
+    border: 1px solid {{border}};
+}
+
+QLineEdit#searchLineEdit {
+    background-color: {{searchBarBackground}};
+    placeholder-text-color: {{searchBarPlaceholderText}};
+    border: none;
+}
+
+QComboBox {
+    color: {{comboBoxText}};
+    background-color: {{comboBoxBackground}};
+    border: none;
+    combobox-popup: 0;
+}
+
+QLineEdit:hover {
     border-color: {{strongBorder}};
 }
 
-QLineEdit:focus,
-QComboBox:focus,
-QComboBox:on {
+QComboBox:hover {
+    color: {{comboBoxHoveredText}};
+    background-color: {{comboBoxHoveredBackground}};
+}
+
+QLineEdit:focus {
     border-color: {{accent}};
+}
+
+QComboBox:on {
+    color: {{comboBoxSelectedText}};
+    background-color: {{comboBoxSelectedBackground}};
 }
 
 QLineEdit:read-only {
     color: {{secondaryText}};
-    background-color: {{shadow}};
+    background-color: {{input}};
 }
 
 QLineEdit:disabled,
 QComboBox:disabled {
     color: {{disabledText}};
     background-color: {{input}};
-    border-color: {{card}};
+    border-color: {{border}};
 }
 
 QComboBox::drop-down {
@@ -127,33 +158,32 @@ QComboBox::drop-down {
 }
 
 QComboBox QAbstractItemView {
-    color: {{text}};
-    background-color: {{card}};
-    border: 1px solid {{strongBorder}};
-    selection-color: {{text}};
-    selection-background-color: {{raised}};
+    color: {{comboBoxItemText}};
+    background-color: {{comboBoxItemBackground}};
+    border: none;
+    border-radius: 8px;
+    selection-color: {{comboBoxItemHoveredText}};
+    selection-background-color: {{comboBoxItemHoveredBackground}};
+    show-decoration-selected: 1;
     outline: none;
 }
 
 QPushButton {
     min-height: 36px;
     padding: 0 16px;
-    color: {{text}};
-    background-color: {{card}};
-    border: 1px solid {{border}};
+    color: {{pushButtonText}};
+    background-color: {{pushButtonBackground}};
     border-radius: 8px;
 }
 
 QPushButton:hover {
-    color: {{visitedLink}};
-    background-color: {{raised}};
-    border-color: {{strongBorder}};
+    color: {{pushButtonHoveredText}};
+    background-color: {{pushButtonHoveredBackground}};
 }
 
 QPushButton:pressed {
     color: {{accentText}};
     background-color: {{accent}};
-    border-color: {{accent}};
 }
 
 QPushButton:focus {
@@ -172,27 +202,31 @@ QAbstractItemView {
 
 QScrollBar:vertical {
     width: 12px;
-    margin: 2px;
-    background-color: {{input}};
+    margin: 0;
+    background-color: {{scrollBarBackground}};
+    border: none;
     border-radius: 6px;
 }
 
 QScrollBar:horizontal {
     height: 12px;
-    margin: 2px;
-    background-color: {{input}};
+    margin: 0;
+    background-color: {{scrollBarBackground}};
+    border: none;
     border-radius: 6px;
 }
 
 QScrollBar::handle {
     min-width: 28px;
     min-height: 28px;
-    background-color: {{raised}};
-    border-radius: 5px;
+    margin: 2px;
+    background-color: {{scrollBarHandle}};
+    border: none;
+    border-radius: 4px;
 }
 
 QScrollBar::handle:hover {
-    background-color: {{strongBorder}};
+    background-color: {{scrollBarHandleHovered}};
 }
 
 QScrollBar::add-line,
@@ -203,14 +237,6 @@ QScrollBar::sub-page {
     height: 0;
     background: transparent;
     border: none;
-}
-
-QToolTip {
-    color: {{text}};
-    background-color: {{card}};
-    border: 1px solid {{strongBorder}};
-    border-radius: 6px;
-    padding: 6px 8px;
 }
 
 QMenu {
@@ -265,7 +291,34 @@ bool load_colours(const QJsonObject &theme, QHash<QString, QColor> &colours) {
         colours.insert(name, colour);
     }
 
-    return true;
+    const auto load_optional_colour = [&colour_values, &colours](const QString &name, const QString &fallback_name) {
+        const QJsonValue value = colour_values.value(name);
+
+        if (value.isUndefined()) {
+            colours.insert(name, colours.value(fallback_name));
+            return true;
+        }
+
+        const QColor colour(value.toString());
+
+        if (!colour.isValid()) {
+            qWarning() << "Theme has an invalid color:" << name;
+            return false;
+        }
+
+        colours.insert(name, colour);
+        return true;
+    };
+
+    return load_optional_colour(QStringLiteral("searchBarBackground"), QStringLiteral("input")) && load_optional_colour(QStringLiteral("searchBarPlaceholderText"), QStringLiteral("secondaryText")) && load_optional_colour(QStringLiteral("comboBoxBackground"), QStringLiteral("input")) &&
+           load_optional_colour(QStringLiteral("comboBoxText"), QStringLiteral("text")) && load_optional_colour(QStringLiteral("comboBoxHoveredBackground"), QStringLiteral("raised")) && load_optional_colour(QStringLiteral("comboBoxHoveredText"), QStringLiteral("comboBoxText")) &&
+           load_optional_colour(QStringLiteral("comboBoxSelectedBackground"), QStringLiteral("raised")) && load_optional_colour(QStringLiteral("comboBoxSelectedText"), QStringLiteral("comboBoxHoveredText")) &&
+           load_optional_colour(QStringLiteral("comboBoxItemBackground"), QStringLiteral("comboBoxBackground")) && load_optional_colour(QStringLiteral("comboBoxItemText"), QStringLiteral("text")) &&
+           load_optional_colour(QStringLiteral("comboBoxItemHoveredBackground"), QStringLiteral("comboBoxSelectedBackground")) && load_optional_colour(QStringLiteral("comboBoxItemHoveredText"), QStringLiteral("text")) &&
+           load_optional_colour(QStringLiteral("beatmapCardBackground"), QStringLiteral("card")) && load_optional_colour(QStringLiteral("beatmapCardBackgroundHovered"), QStringLiteral("raised")) && load_optional_colour(QStringLiteral("tooltipBackground"), QStringLiteral("card")) &&
+           load_optional_colour(QStringLiteral("tooltipText"), QStringLiteral("text")) && load_optional_colour(QStringLiteral("tooltipBorder"), QStringLiteral("strongBorder")) && load_optional_colour(QStringLiteral("scrollBarBackground"), QStringLiteral("input")) &&
+           load_optional_colour(QStringLiteral("scrollBarHandle"), QStringLiteral("raised")) && load_optional_colour(QStringLiteral("scrollBarHandleHovered"), QStringLiteral("strongBorder")) && load_optional_colour(QStringLiteral("pushButtonBackground"), QStringLiteral("card")) &&
+           load_optional_colour(QStringLiteral("pushButtonText"), QStringLiteral("text")) && load_optional_colour(QStringLiteral("pushButtonHoveredBackground"), QStringLiteral("raised")) && load_optional_colour(QStringLiteral("pushButtonHoveredText"), QStringLiteral("visitedLink"));
 }
 
 QPalette create_palette(const QHash<QString, QColor> &colours) {
@@ -275,8 +328,8 @@ QPalette create_palette(const QHash<QString, QColor> &colours) {
     palette.setColor(QPalette::WindowText, colours[QStringLiteral("text")]);
     palette.setColor(QPalette::Base, colours[QStringLiteral("card")]);
     palette.setColor(QPalette::AlternateBase, colours[QStringLiteral("raised")]);
-    palette.setColor(QPalette::ToolTipBase, colours[QStringLiteral("card")]);
-    palette.setColor(QPalette::ToolTipText, colours[QStringLiteral("text")]);
+    palette.setColor(QPalette::ToolTipBase, colours[QStringLiteral("tooltipBackground")]);
+    palette.setColor(QPalette::ToolTipText, colours[QStringLiteral("tooltipText")]);
     palette.setColor(QPalette::Text, colours[QStringLiteral("text")]);
     palette.setColor(QPalette::Button, colours[QStringLiteral("card")]);
     palette.setColor(QPalette::ButtonText, colours[QStringLiteral("text")]);
@@ -313,6 +366,33 @@ QString create_stylesheet(const QHash<QString, QColor> &colours) {
     return stylesheet;
 }
 
+QString normalize_theme_id(QString theme_id) {
+    theme_id = theme_id.trimmed();
+
+    if (theme_id.endsWith(QStringLiteral(".json"), Qt::CaseInsensitive)) {
+        theme_id.chop(5);
+    }
+
+    return theme_id;
+}
+
+QString theme_path(const QString &theme_id, const QString &custom_theme_directory_path) {
+    const QString custom_path = QDir(custom_theme_directory_path).filePath(theme_id + QStringLiteral(".json"));
+
+    return QFileInfo::exists(custom_path) ? custom_path : QStringLiteral(":/themes/%1.json").arg(theme_id);
+}
+
+bool has_supported_metadata(const QJsonObject &theme, const QString &theme_id, const QString &path) {
+    const QJsonValue schema_version = theme.value(QStringLiteral("schemaVersion"));
+
+    if ((!schema_version.isUndefined() && schema_version.toInt() != 1) || theme.value(QStringLiteral("id")).toString() != theme_id) {
+        qWarning() << "Theme metadata is invalid in" << path;
+        return false;
+    }
+
+    return true;
+}
+
 } // namespace
 
 ThemeManager::ThemeManager(QApplication &application) : m_application(application) {
@@ -324,7 +404,7 @@ ThemeManager::ThemeManager(QApplication &application) : m_application(applicatio
 bool ThemeManager::load() {
     QString theme_id = default_theme_id;
     QFile config_file(m_config_file_path);
-    bool should_write_default_config = !config_file.exists();
+    bool should_save_selection = !config_file.exists();
 
     if (config_file.exists()) {
         QJsonObject config;
@@ -333,9 +413,10 @@ bool ThemeManager::load() {
             const QString configured_theme = config.value(QStringLiteral("appearance")).toObject().value(QStringLiteral("theme")).toString();
 
             if (!configured_theme.isEmpty()) {
-                theme_id = configured_theme;
+                theme_id = normalize_theme_id(configured_theme);
+                should_save_selection = theme_id != configured_theme;
             } else {
-                should_write_default_config = true;
+                should_save_selection = true;
             }
         }
     }
@@ -346,9 +427,11 @@ bool ThemeManager::load() {
         if (!apply_theme(default_theme_id)) {
             return false;
         }
+
+        should_save_selection = true;
     }
 
-    if (should_write_default_config && !save_theme_selection(m_current_theme_id)) {
+    if (should_save_selection && !save_theme_selection(m_current_theme_id)) {
         qWarning() << "The theme was applied, but its selection could not be saved";
     }
 
@@ -356,13 +439,14 @@ bool ThemeManager::load() {
 }
 
 bool ThemeManager::set_theme(const QString &theme_id) {
+    const QString normalized_theme_id = normalize_theme_id(theme_id);
     const QString previous_theme_id = m_current_theme_id;
 
-    if (!apply_theme(theme_id)) {
+    if (!apply_theme(normalized_theme_id)) {
         return false;
     }
 
-    if (save_theme_selection(theme_id)) {
+    if (save_theme_selection(normalized_theme_id)) {
         return true;
     }
 
@@ -379,19 +463,38 @@ const QString &ThemeManager::current_theme_id() const {
     return m_current_theme_id;
 }
 
-QStringList ThemeManager::available_theme_ids() const {
-    QSet<QString> theme_ids = {default_theme_id};
-    const QDir theme_directory(m_custom_theme_directory_path);
+QList<ThemeInfo> ThemeManager::available_themes() const {
+    QSet<QString> theme_ids;
 
-    for (const QString &file_name : theme_directory.entryList({QStringLiteral("*.json")}, QDir::Files)) {
-        theme_ids.insert(QFileInfo(file_name).completeBaseName());
+    for (const QString &directory_path : {QStringLiteral(":/themes"), m_custom_theme_directory_path}) {
+        const QDir theme_directory(directory_path);
+
+        for (const QString &file_name : theme_directory.entryList({QStringLiteral("*.json")}, QDir::Files)) {
+            theme_ids.insert(QFileInfo(file_name).completeBaseName());
+        }
     }
 
-    QStringList sorted_theme_ids(theme_ids.begin(), theme_ids.end());
+    QList<ThemeInfo> themes;
 
-    sorted_theme_ids.sort(Qt::CaseInsensitive);
+    for (const QString &theme_id : theme_ids) {
+        const QString path = theme_path(theme_id, m_custom_theme_directory_path);
+        QFile theme_file(path);
+        QJsonObject theme;
 
-    return sorted_theme_ids;
+        if (!read_json_object(theme_file, theme) || !has_supported_metadata(theme, theme_id, path)) {
+            continue;
+        }
+
+        const QString display_name = theme.value(QStringLiteral("displayName")).toString(theme_id);
+
+        themes.append({theme_id, display_name});
+    }
+
+    std::sort(themes.begin(), themes.end(), [](const ThemeInfo &left, const ThemeInfo &right) {
+        return QString::compare(left.display_name, right.display_name, Qt::CaseInsensitive) < 0;
+    });
+
+    return themes;
 }
 
 const QString &ThemeManager::config_file_path() const {
@@ -404,30 +507,30 @@ const QString &ThemeManager::custom_theme_directory_path() const {
 
 bool ThemeManager::apply_theme(const QString &theme_id) {
     static const QRegularExpression valid_id(QStringLiteral("^[A-Za-z0-9_-]+$"));
+    const QString normalized_theme_id = normalize_theme_id(theme_id);
 
-    if (!valid_id.match(theme_id).hasMatch()) {
+    if (!valid_id.match(normalized_theme_id).hasMatch()) {
         qWarning() << "Invalid theme id" << theme_id;
         return false;
     }
 
-    const QString custom_path = QDir(m_custom_theme_directory_path).filePath(theme_id + QStringLiteral(".json"));
-    const QString theme_path = QFileInfo::exists(custom_path) ? custom_path : QStringLiteral(":/themes/%1.json").arg(theme_id);
-    QFile theme_file(theme_path);
+    const QString path = theme_path(normalized_theme_id, m_custom_theme_directory_path);
+    QFile theme_file(path);
+
     QJsonObject theme;
 
     if (!read_json_object(theme_file, theme)) {
         return false;
     }
 
-    if (theme.value(QStringLiteral("schemaVersion")).toInt() != 1 || theme.value(QStringLiteral("id")).toString() != theme_id) {
-        qWarning() << "Theme metadata is invalid in" << theme_path;
+    if (!has_supported_metadata(theme, normalized_theme_id, path)) {
         return false;
     }
 
     QHash<QString, QColor> colours;
 
     if (!load_colours(theme, colours)) {
-        qWarning() << "Theme colors are invalid in" << theme_path;
+        qWarning() << "Theme colors are invalid in" << path;
         return false;
     }
 
@@ -435,9 +538,12 @@ bool ThemeManager::apply_theme(const QString &theme_id) {
 
     m_application.setStyle(style);
     m_application.setPalette(create_palette(colours));
+    m_application.setProperty("ducksuBeatmapCardBackground", colours[QStringLiteral("beatmapCardBackground")]);
+    m_application.setProperty("ducksuBeatmapCardBackgroundHovered", colours[QStringLiteral("beatmapCardBackgroundHovered")]);
+    m_application.setProperty("ducksuTooltipBorder", colours[QStringLiteral("tooltipBorder")]);
     m_application.setStyleSheet(create_stylesheet(colours));
 
-    m_current_theme_id = theme_id;
+    m_current_theme_id = normalized_theme_id;
 
     return true;
 }

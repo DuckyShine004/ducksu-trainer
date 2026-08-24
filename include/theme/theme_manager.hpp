@@ -1,11 +1,16 @@
 #pragma once
 
+#include <QList>
 #include <QString>
-#include <QStringList>
 
 class QApplication;
 
 namespace theme {
+
+struct ThemeInfo {
+    QString id;
+    QString display_name;
+};
 
 class ThemeManager final {
   public:
@@ -15,7 +20,7 @@ class ThemeManager final {
     [[nodiscard]] bool set_theme(const QString &theme_id);
 
     [[nodiscard]] const QString &current_theme_id() const;
-    [[nodiscard]] QStringList available_theme_ids() const;
+    [[nodiscard]] QList<ThemeInfo> available_themes() const;
     [[nodiscard]] const QString &config_file_path() const;
     [[nodiscard]] const QString &custom_theme_directory_path() const;
 

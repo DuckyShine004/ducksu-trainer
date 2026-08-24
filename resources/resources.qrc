@@ -6,6 +6,7 @@
         <file alias="comfortaa.ttf">fonts/comfortaa.ttf</file>
     </qresource>
     <qresource prefix="/themes">
+        <file alias="default.json">themes/default.json</file>
         <file alias="catppuccin-mocha.json">themes/catppuccin-mocha.json</file>
     </qresource>
 </RCC>

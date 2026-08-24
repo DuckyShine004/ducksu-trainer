@@ -7,6 +7,12 @@
     },
     "qtdeclarative",
     "fmt",
+    {
+      "name": "sqlite3",
+      "features": [
+        "fts5"
+      ]
+    },
     "sqlite-orm",
     "boost-filesystem",
     "boost-chrono"

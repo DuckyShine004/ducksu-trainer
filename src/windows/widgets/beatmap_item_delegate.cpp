@@ -206,18 +206,15 @@ void BeatmapItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &o
 
     const QPalette palette = QApplication::palette();
     const QRect card_rect = option.rect.adjusted(0, 0, -1, -1);
-    QColor card_background = palette.color(QPalette::Base);
-    QColor card_border = palette.color(QPalette::Mid);
+    const bool highlighted = option.state.testFlag(QStyle::State_Selected) || option.state.testFlag(QStyle::State_MouseOver);
+    const char *background_property = highlighted ? "ducksuBeatmapCardBackgroundHovered" : "ducksuBeatmapCardBackground";
+    QColor card_background = qApp->property(background_property).value<QColor>();
 
-    if (option.state.testFlag(QStyle::State_Selected)) {
-        card_background = palette.color(QPalette::AlternateBase);
-        card_border = palette.color(QPalette::Highlight);
-    } else if (option.state.testFlag(QStyle::State_MouseOver)) {
-        card_background = palette.color(QPalette::AlternateBase);
-        card_border = palette.color(QPalette::Light);
+    if (!card_background.isValid()) {
+        card_background = palette.color(highlighted ? QPalette::AlternateBase : QPalette::Base);
     }
 
-    painter->setPen(QPen(card_border));
+    painter->setPen(Qt::NoPen);
     painter->setBrush(card_background);
     painter->drawRoundedRect(card_rect, 10, 10);
 

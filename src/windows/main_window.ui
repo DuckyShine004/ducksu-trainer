@@ -57,7 +57,7 @@
              <string>Search beatmaps...</string>
             </property>
             <property name="clearButtonEnabled">
-             <bool>true</bool>
+             <bool>false</bool>
             </property>
            </widget>
           </item>
@@ -76,6 +76,29 @@
               <height>38</height>
              </size>
             </property>
+            <property name="currentIndex">
+             <number>4</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>Artist</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Author</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>BPM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Date added</string>
+             </property>
+            </item>
             <item>
              <property name="text">
               <string>Difficulty</string>
@@ -83,7 +106,47 @@
             </item>
             <item>
              <property name="text">
-              <string>Artist</string>
+              <string>Length</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Source</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Title</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="orderLabel">
+            <property name="text">
+             <string>Order by:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="orderComboBox">
+            <property name="minimumSize">
+             <size>
+              <width>130</width>
+              <height>38</height>
+             </size>
+            </property>
+            <property name="currentIndex">
+             <number>1</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>Ascending</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Descending</string>
              </property>
             </item>
            </widget>
@@ -262,6 +325,82 @@ QListWidget::item:selected {
         <property name="spacing">
          <number>12</number>
         </property>
+        <item>
+         <widget class="QLabel" name="appearanceSettingsTitle">
+          <property name="font">
+           <font>
+            <pointsize>16</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>Appearance</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="appearanceSettingsDescription">
+          <property name="text">
+           <string>Choose the colour theme used throughout Ducksu Trainer.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="themePickerLayout">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="themeLabel">
+            <property name="text">
+             <string>Theme:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="themeComboBox">
+            <property name="minimumSize">
+             <size>
+              <width>220</width>
+              <height>38</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="themePickerSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="settingsSectionSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Policy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>12</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
         <item>
          <widget class="QLabel" name="beatmapSettingsTitle">
           <property name="font">

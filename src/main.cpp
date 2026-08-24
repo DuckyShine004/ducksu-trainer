@@ -31,7 +31,7 @@ int main(int argc, char *argv[]) {
 
     database::Database database;
 
-    windows::MainWindow window(database);
+    windows::MainWindow window(database, theme_manager);
     window.show();
 
     return application.exec();

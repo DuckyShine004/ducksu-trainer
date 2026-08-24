@@ -1,4 +1,5 @@
 #include "database/database.hpp"
+#include "theme/theme_manager.hpp"
 #include "windows/main_window.hpp"
 
 #include <QApplication>
@@ -6,6 +7,12 @@
 
 int main(int argc, char *argv[]) {
     QApplication application(argc, argv);
+
+    theme::ThemeManager theme_manager(application);
+
+    if (!theme_manager.load()) {
+        qWarning() << "Failed to load application theme";
+    }
 
     const int font_id = QFontDatabase::addApplicationFont(":/fonts/comfortaa.ttf");
 

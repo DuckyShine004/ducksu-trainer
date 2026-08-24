@@ -1,10 +1,14 @@
 #include "parser/parser.hpp"
 
-#include "core/logger/logger_macros.hpp"
 #include "core/utility/file_utility.hpp"
 #include "core/utility/string_utility.hpp"
+#include "difficulty/calculator.hpp"
 #include "parser/hit_object_type.hpp"
+#include "parser/mode.hpp"
 #include "parser/timing_point.hpp"
+
+#include <algorithm>
+#include <cmath>
 
 namespace parser {
 
@@ -25,40 +29,11 @@ database::models::BeatmapModel Parser::parse(const std::filesystem::path &file) 
     parse_timing_points(beatmap);
     parse_hit_objects(beatmap);
 
-    // date added
     beatmap.date_added = core::utility::FileUtility::date_created(file);
 
     if (!beatmap.artist.starts_with("penoreri")) {
         return beatmap;
     }
-
-    // std::ostringstream ss;
-    //
-    // std::string indent = "    ";
-    //
-    // ss << "{\n";
-    // ss << indent << "title: " << beatmap.title << ",\n";
-    // ss << indent << "title_unicode: " << beatmap.title_unicode << ",\n";
-    // ss << indent << "artist: " << beatmap.artist << ",\n";
-    // ss << indent << "artist_unicode: " << beatmap.artist_unicode << ",\n";
-    // ss << indent << "creator: " << beatmap.creator << ",\n";
-    // ss << indent << "version: " << beatmap.version << ",\n";
-    // ss << indent << "source: " << beatmap.source << ",\n";
-    // ss << indent << "tags: " << beatmap.tags << ",\n";
-    // ss << indent << "minimum_bpm: " << beatmap.minimum_bpm << ",\n";
-    // ss << indent << "maximum_bpm: " << beatmap.maximum_bpm << ",\n";
-    // ss << indent << "average_bpm: " << beatmap.average_bpm << ",\n";
-    // ss << indent << "length: " << beatmap.length << ",\n";
-    // ss << indent << "key_count: " << beatmap.key_count << ",\n";
-    // ss << indent << "health_drain_rate: " << beatmap.health_drain_rate << ",\n";
-    // ss << indent << "overall_difficulty: " << beatmap.overall_difficulty << ",\n";
-    // ss << indent << "normal_notes: " << beatmap.normal_notes << ",\n";
-    // ss << indent << "hold_notes: " << beatmap.hold_notes << ",\n";
-    // ss << indent << "audio_path: " << beatmap.audio_path << ",\n";
-    // ss << indent << "background_path: " << beatmap.background_path << ",\n";
-    // ss << "}";
-
-    // LOG_DEBUG("Beatmap Model: {}", ss.str());
 
     return beatmap;
 }
@@ -172,6 +147,8 @@ void Parser::parse_general(database::models::BeatmapModel &beatmap) {
 
         if (key == "AudioFilename") {
             beatmap.audio_path = (m_beatmap_directory / value).string();
+        } else if (key == "Mode") {
+            beatmap.mode = std::stoi(value);
         }
     }
 }
@@ -234,7 +211,6 @@ void Parser::parse_events(database::models::BeatmapModel &beatmap) {
     }
 }
 
-// TODO: Parse min, max, avg bpms, as well as total length
 void Parser::parse_timing_points(database::models::BeatmapModel &beatmap) {
     const std::size_t n = m_timing_points.size();
 
@@ -322,6 +298,11 @@ void Parser::parse_hit_objects(database::models::BeatmapModel &beatmap) {
     int first_note_time = 0;
     int last_note_time = 0;
 
+    std::vector<difficulty::HitObject> difficulty_hit_objects;
+    difficulty_hit_objects.reserve(m_hit_objects.size());
+
+    const bool calculate_difficulty = static_cast<Mode>(beatmap.mode) == Mode::Mania && beatmap.key_count > 0;
+
     std::size_t n = m_hit_objects.size();
 
     for (std::size_t i = 0; i < n; ++i) {
@@ -342,6 +323,15 @@ void Parser::parse_hit_objects(database::models::BeatmapModel &beatmap) {
             ++normal_notes;
         }
 
+        if (calculate_difficulty && (is_hold_note || is_normal_note)) {
+            const int end_time = is_hold_note ? std::stoi(colon[0]) : start_time;
+            const int x_position = std::stoi(split[0]);
+            const double column_width = 512.0 / static_cast<double>(beatmap.key_count);
+            const int column = std::clamp(static_cast<int>(std::floor(x_position / column_width)), 0, beatmap.key_count - 1);
+
+            difficulty_hit_objects.emplace_back(difficulty::HitObject{column, static_cast<double>(start_time), static_cast<double>(end_time)});
+        }
+
         if (i == 0) {
             first_note_time = start_time;
         }
@@ -354,6 +344,10 @@ void Parser::parse_hit_objects(database::models::BeatmapModel &beatmap) {
     beatmap.normal_notes = normal_notes;
     beatmap.hold_notes = hold_notes;
     beatmap.length = last_note_time - first_note_time;
+
+    if (calculate_difficulty) {
+        beatmap.star_rating = difficulty::Calculator::calculate(std::move(difficulty_hit_objects), beatmap.key_count);
+    }
 }
 
 } // namespace parser

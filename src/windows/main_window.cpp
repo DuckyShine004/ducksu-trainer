@@ -2,10 +2,14 @@
 
 #include "core/logger/logger_macros.hpp"
 #include "core/utility/file_utility.hpp"
+#include "database/models/beatmap_model.hpp"
+#include "parser/mode.hpp"
 #include "parser/parser.hpp"
 #include "ui_main_window.h"
+#include "windows/widgets/beatmap_item_delegate.hpp"
 
 #include <QFileDialog>
+#include <QListWidgetItem>
 #include <QSettings>
 
 namespace windows {
@@ -13,6 +17,8 @@ namespace windows {
 MainWindow::MainWindow(database::Database &database, QWidget *parent) : QMainWindow(parent), m_database(database), m_ui(std::make_unique<Ui::MainWindow>()) {
     m_ui->setupUi(this);
 
+    m_ui->beatmapListWidget->setItemDelegate(new widgets::BeatmapItemDelegate(m_ui->beatmapListWidget));
+    m_ui->beatmapListWidget->setMouseTracking(true);
     m_ui->searchLineEdit->addAction(QIcon(":/icons/search.png"), QLineEdit::LeadingPosition);
 
     connect(m_ui->browseButton, &QPushButton::clicked, this, &MainWindow::select_beatmap_location);
@@ -59,11 +65,15 @@ void MainWindow::select_beatmap_location() {
 void MainWindow::load_database() {
     const std::filesystem::path beatmap_location(m_beatmap_location.toStdString());
 
+    m_database.beatmap_repository().clear();
+
     const std::vector<std::filesystem::path> beatmap_directories = core::utility::FileUtility::children(beatmap_location);
 
     for (const std::filesystem::path &beatmap_directory : beatmap_directories) {
         load_beatmaps(beatmap_directory);
     }
+
+    populate_beatmap_library();
 }
 
 // TODO: Multithread
@@ -73,11 +83,36 @@ void MainWindow::load_beatmaps(const std::filesystem::path &beatmap_directory) {
     for (const std::filesystem::path &file : files) {
         const std::string &extension = core::utility::FileUtility::extension(file);
 
-        if (extension == ".osu") {
-            parser::Parser parser(beatmap_directory);
-
-            m_database.beatmap_repository().create(parser.parse(file));
+        if (extension != ".osu") {
+            continue;
         }
+
+        parser::Parser parser(beatmap_directory);
+
+        database::models::BeatmapModel beatmap_model = parser.parse(file);
+
+        if (static_cast<parser::Mode>(beatmap_model.mode) == parser::Mode::Mania) {
+            m_database.beatmap_repository().create(beatmap_model);
+        }
+    }
+}
+
+void MainWindow::populate_beatmap_library() {
+    m_ui->beatmapListWidget->clear();
+
+    const std::vector<database::models::BeatmapModel> beatmaps = m_database.beatmap_repository().get_all();
+
+    for (const database::models::BeatmapModel &beatmap : beatmaps) {
+        auto *item = new QListWidgetItem(m_ui->beatmapListWidget);
+
+        item->setData(widgets::BeatmapItemDelegate::TitleRole, QString::fromStdString(std::format("{} [{}]", beatmap.title, beatmap.version)));
+        item->setData(widgets::BeatmapItemDelegate::ArtistRole, QString::fromStdString(beatmap.artist));
+        item->setData(widgets::BeatmapItemDelegate::CreatorRole, QString::fromStdString(beatmap.creator));
+        item->setData(widgets::BeatmapItemDelegate::BackgroundPathRole, QString::fromStdString(beatmap.background_path));
+        item->setData(widgets::BeatmapItemDelegate::KeyCountRole, beatmap.key_count);
+        item->setData(widgets::BeatmapItemDelegate::StarRatingRole, beatmap.star_rating);
+
+        item->setToolTip(QString::fromStdString(std::format("{} [{}]", beatmap.title, beatmap.version)));
     }
 }
 

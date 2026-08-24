@@ -221,15 +221,13 @@ QListWidget {
 }
 
 QListWidget::item {
-    background: palette(base);
-    border: 1px solid palette(mid);
-    border-radius: 8px;
-    padding: 12px;
+    background: transparent;
+    border: none;
+    padding: 0;
 }
 
 QListWidget::item:selected {
-    background: palette(highlight);
-    color: palette(highlighted-text);
+    background: transparent;
 }
                </string>
               </property>
@@ -248,42 +246,6 @@ QListWidget::item:selected {
               <property name="uniformItemSizes">
                <bool>true</bool>
               </property>
-              <item>
-               <property name="text">
-                <string>Placeholder Beatmap 1
-Artist · Difficulty</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Placeholder Beatmap 2
-Artist · Difficulty</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Placeholder Beatmap 3
-Artist · Difficulty</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Placeholder Beatmap 4
-Artist · Difficulty</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Placeholder Beatmap 5
-Artist · Difficulty</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Placeholder Beatmap 6
-Artist · Difficulty</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>

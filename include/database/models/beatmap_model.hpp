@@ -17,14 +17,17 @@ struct BeatmapModel {
     std::string tags;
     std::string date_added;
 
+    int mode = 0;
+    double star_rating = 0.0;
+
     float minimum_bpm = 0.0f;
     float maximum_bpm = 0.0f;
     float average_bpm = 0.0f;
     int length = 0;
 
-    int key_count;
-    float health_drain_rate;
-    float overall_difficulty;
+    int key_count = 0;
+    float health_drain_rate = 0.0f;
+    float overall_difficulty = 0.0f;
 
     int normal_notes = 0;
     int hold_notes = 0;

@@ -31,6 +31,7 @@ class MainWindow : public QMainWindow {
 
     void load_database();
     void load_beatmaps(const std::filesystem::path &beatmap_directory);
+    void populate_beatmap_library();
     void update_beatmap_page();
 };
 

@@ -19,6 +19,7 @@ inline auto initialise_database() {
                                                            sqlite_orm::make_column("source", &database::models::BeatmapModel::source),
                                                            sqlite_orm::make_column("tags", &database::models::BeatmapModel::tags),
                                                            sqlite_orm::make_column("date_added", &database::models::BeatmapModel::date_added),
+                                                           sqlite_orm::make_column("star_rating", &database::models::BeatmapModel::star_rating),
                                                            sqlite_orm::make_column("min_bpm", &database::models::BeatmapModel::minimum_bpm),
                                                            sqlite_orm::make_column("max_bpm", &database::models::BeatmapModel::maximum_bpm),
                                                            sqlite_orm::make_column("average_bpm", &database::models::BeatmapModel::average_bpm),
